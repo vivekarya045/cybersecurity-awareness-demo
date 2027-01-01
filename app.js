@@ -1,8 +1,6 @@
-const SAMPLE_RECORDS = [
-  { attempt_id: 'static-demo-001', timestamp: '2027-01-01T12:00:00.000Z', consent_status: 'consented', local_ip: '192.0.2.10 (sample)', public_ip: '198.51.100.24 (sample)' },
-  { attempt_id: 'static-demo-002', timestamp: '2027-01-01T12:05:00.000Z', consent_status: 'declined', local_ip: '—', public_ip: '—' }
-];
-const key = 'cybersecurity-awareness-static-demo-records';
+const SAMPLE_RECORDS = [];
+const key = 'cybersecurity-awareness-static-demo-v2-records';
+sessionStorage.removeItem('cybersecurity-awareness-static-demo-records');
 const esc = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
 function readRecords() { try { return JSON.parse(sessionStorage.getItem(key) || '[]'); } catch { return []; } }
 function saveRecord(record) { sessionStorage.removeItem(`${key}-cleared`); sessionStorage.setItem(key, JSON.stringify([...readRecords(), record])); }
