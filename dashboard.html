@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Training Results</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="dashboard">
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <div><p class="demo-label">Static GitHub Pages demonstration</p><h1>Training Results</h1><p class="subtitle">Synthetic records only · No backend or administrator authentication</p></div>
+      <div class="actions"><button id="refresh" class="btn small" type="button">Refresh Results</button><button id="clear" class="btn small danger" type="button">Clear Results</button></div>
+    </header>
+    <p class="training-notice">This dashboard is for visual demonstration only. It never reads or displays real credentials, IP addresses, cookies, tokens, or participant information.</p>
+    <section class="cards" aria-label="Summary"><div class="card"><span>Total synthetic attempts</span><strong id="total">0</strong></div><div class="card"><span>Consented attempts</span><strong id="consented">0</strong></div><div class="card"><span>Declined attempts</span><strong id="declined">0</strong></div></section>
+    <section class="results"><div class="toolbar"><input id="search" type="search" placeholder="Search synthetic results" aria-label="Search results"><select id="filter" aria-label="Filter consent status"><option value="all">All statuses</option><option value="consented">Consented</option><option value="declined">Declined</option></select></div><div id="table-container"></div><p id="message" class="message" aria-live="polite"></p></section>
+    <a class="dashboard-link" href="./index.html">Return to static training page</a>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>

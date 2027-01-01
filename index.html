@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login UI Demo | Static Training</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="login">
+  <div class="language"><span aria-hidden="true">🇮🇳</span><span>Indian Engli...</span><span aria-hidden="true">▼</span></div>
+  <main class="container">
+    <div class="demo-label">Cybersecurity training simulation · Demo Trading Account — Training Only</div>
+    <h1>Login</h1>
+    <p class="subtitle">Secure Access to Your Trading Account</p>
+    <section class="login-card" aria-label="Static simulated login">
+      <form id="login-form" autocomplete="off">
+        <label class="input-box"><span aria-hidden="true">✉</span><input id="username" type="text" placeholder="Demo username" autocomplete="off" aria-label="Dummy username"></label>
+        <label class="input-box"><span aria-hidden="true">🔒</span><input id="password" type="password" placeholder="Demo password" autocomplete="new-password" aria-label="Dummy password"></label>
+        <p class="hint">Use dummy values only: <code>demo-user</code> / <code>demo-password</code>. Nothing entered here is transmitted or stored.</p>
+        <p id="login-error" class="error" aria-live="assertive"></p>
+        <label class="consent-row"><input id="consent" type="checkbox"><span>I consent to create a synthetic training result using sample data only. No real credentials, IP addresses, or participant information will be collected.</span></label>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <p id="result" class="success" aria-live="polite"></p>
+      <a class="dashboard-link" href="./dashboard.html">Open static demonstration dashboard</a>
+    </section>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
