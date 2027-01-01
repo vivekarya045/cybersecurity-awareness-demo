@@ -1,9 +1,12 @@
 const SAMPLE_RECORDS = [];
-const key = 'cybersecurity-awareness-static-demo-v2-records';
+const key = 'cybersecurity-awareness-static-demo-v3-records';
+localStorage.removeItem('cybersecurity-awareness-static-demo-records');
+localStorage.removeItem('cybersecurity-awareness-static-demo-v2-records');
 sessionStorage.removeItem('cybersecurity-awareness-static-demo-records');
+sessionStorage.removeItem('cybersecurity-awareness-static-demo-v2-records');
 const esc = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
-function readRecords() { try { return JSON.parse(sessionStorage.getItem(key) || '[]'); } catch { return []; } }
-function saveRecord(record) { sessionStorage.removeItem(`${key}-cleared`); sessionStorage.setItem(key, JSON.stringify([...readRecords(), record])); }
+function readRecords() { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
+function saveRecord(record) { localStorage.removeItem(`${key}-cleared`); localStorage.setItem(key, JSON.stringify([...readRecords(), record])); }
 
 function setupLogin() {
   const form = document.getElementById('login-form');
@@ -33,7 +36,7 @@ function setupDashboard() {
   const render = () => {
     const query = document.getElementById('search').value.trim().toLowerCase();
     const filter = document.getElementById('filter').value;
-    const records = sessionStorage.getItem(`${key}-cleared`) ? [] : [...SAMPLE_RECORDS, ...readRecords()];
+    const records = localStorage.getItem(`${key}-cleared`) ? [] : [...SAMPLE_RECORDS, ...readRecords()];
     const visible = records.filter(item => (filter === 'all' || item.consent_status === filter) && (!query || `${item.attempt_id} ${item.local_ip} ${item.public_ip}`.toLowerCase().includes(query)));
     document.getElementById('total').textContent = records.length;
     document.getElementById('consented').textContent = records.filter(item => item.consent_status === 'consented').length;
@@ -45,7 +48,7 @@ function setupDashboard() {
   document.getElementById('refresh').addEventListener('click', render);
   document.getElementById('search').addEventListener('input', render);
   document.getElementById('filter').addEventListener('change', render);
-  document.getElementById('clear').addEventListener('click', () => { if (confirm('Clear session-only synthetic results?')) { sessionStorage.removeItem(key); sessionStorage.setItem(`${key}-cleared`, 'true'); render(); } });
+  document.getElementById('clear').addEventListener('click', () => { if (confirm('Clear local synthetic results?')) { localStorage.removeItem(key); localStorage.setItem(`${key}-cleared`, 'true'); render(); } });
   render();
 }
 setupLogin();
